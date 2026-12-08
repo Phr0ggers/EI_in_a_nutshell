@@ -1,0 +1,181 @@
+\documentclass[9pt]{extarticle}   % extarticle allows 8pt/9pt; use article + 10pt if missing
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,landscape,margin=1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage[x11names]{xcolor}
+
+% --- compact layout ---------------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\columnsep}{0.6cm}
+\setlength{\columnseprule}{0.3pt}           % thin line between columns
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\pagestyle{empty}
+
+% compact section headings (no extra packages needed)
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}%
+{4pt plus 1pt}{2pt}{\normalfont\large\bfseries\color{Chartreuse4}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}%
+{3pt plus 1pt}{1pt}{\normalfont\normalsize\bfseries\color{Chartreuse3}}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{2}{0pt}%
+{3pt plus 1pt}{1pt}{\normalfont\normalsize\color{Chartreuse2}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+
+\newcommand{\ra}{\rightarrow}
+\renewcommand{\arraystretch}{1.3}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \color{Chartreuse4}Analysis 1 - Zusammenfassung (Cheatsheet)}\\[2pt]
+\end{center}
+
+\begin{multicols*}{4}
+
+\section{I Grundlagen}
+\subsection{Rationale Zahlen} 
+$$\mathbb Q = \{\frac mn \mid m \in \mathbb Z,\ n \in \mathbb N\}$$
+$m, n$ sind teilerfremd
+$$0,\overline{b_1b_2...b_k} = \frac {b_1b_2...b_k}{99...9}$$
+\subsection{Reelle Zahlen}
+Alle möglichen Zahlen (auch \underline{nicht}periodisch). $$\mathbb N \subset \mathbb Z \subset \mathbb Q \subset \mathbb R$$
+\subsection{Induktion}
+(IA) für $n = 1 (0)$ gilt, (IV) Sei $n \in \mathbb N$ beliebig, dann gilt, (IS) $n \to n + 1$.
+\subsection{Dreiecksungleichung}
+$$|a + b| \le |a| + |b|$$
+\subsection{Binomische Formel}
+$$(a + b)^n = \sum_{k=0}^\infty \binom nk  a^k b^{n-k}$$
+mit $$\binom nk = \frac{n!}{k!(n-k)!}$$
+\subsection{Trigonometrische Funktionen}
+\begin{tabular}{c|c|c|c|c|c|c|c}
+x & $0$ & $\frac \pi6$ & $\frac \pi4$ & $\frac \pi3$ & $\frac \pi2$ & $\pi$ & $\frac {3\pi}2 $ \\
+  \hline
+$\cos $& $1$ & $\frac {\sqrt{3}}2$ & $\frac 1{\sqrt{2}}$ & $\frac 12$ & $0$ & $-1$ & $0$ \\
+  \hline
+$\sin $& $0$ & $\frac 12$ & $\frac 1{\sqrt{2}}$ & $\frac {\sqrt{3}}2$ & $1$ & $0$ & $-1$ \\
+  \hline
+$\tan $& $0$ & $\frac{\sqrt 3}3$ & $1$ & $\sqrt3$ & $\infty$ & $0$ & $\infty$ \\
+\end{tabular}\\[3pt]
+\textbf{Eigenschaften}
+\begin{gather*}
+\sin x,\ \cos x \in [-1; 1]\\
+\cos^2 x + \sin^2 x = 1\\
+\cos (-x) = \cos x; \quad \sin(-x) = -\sin x\\
+\cos (x + 2\pi k) = \cos x; \quad \sin(x + 2\pi k) = \sin x
+\end{gather*}
+
+\textbf{Additionstheorem}
+\begin{gather*}
+\cos(x + y) = \cos x\cos y - \sin x \sin y\\
+\sin(x + y) = \sin x\cos y + \cos x \sin y\\
+\sin(x + \frac \pi2) = \cos x; \quad \cos(x - \frac \pi2) = \sin x\\
+\sin 2x = 2 \sin x \cos x; \quad \cos 2x = 2 \cos^2 x - 1
+\end{gather*}
+
+\textbf{Tangens \& Cotangens}
+\begin{align*}
+  \tan x &= \frac {\sin x} {\cos x} &\forall x \neq \frac \pi2 + k\pi\\
+  \cot x &= \frac {\cos x} {\sin x} &\forall x \neq \pi k
+\end{align*}
+
+Beide sind \underline{$\pi$-periodisch} und \underline{ungerade}.
+
+\subsection{Komplexe Zahlen}
+$$\mathbb C = \{a + ib \mid a, b \in \mathbb R\}\quad \quad i := \sqrt{-1}$$
+\textbf{Rechenregeln} ($z = a + ib;\ w = c + id$)
+\begin{gather*}
+  z+w = (a + c) + i(b + d)\\
+  z \cdot w = (ac-bd) + i(ad+bc)\\
+  \frac zw = \frac{ac+bd}{c^2+d^2} + i (\frac{bc-ad}{c^2 + d^2})\\
+  \overline z = a - ib\\ 
+  |z| = \sqrt{a^2 + b^2} \quad \Rightarrow \quad z \cdot \overline z = |z|^2\\
+\end{gather*}
+\textbf{Fundamentalsatz der Algebra}\\
+In der Menge $\mathbb C$ besitzt jedes nicht konstante Polynom mindestens eine Nullstelle. \underline{Folgerung}: Zerlegung in $n$ Linearfaktoren\\[2pt]
+\textbf{Polardarstellung} ($z = x + iy$)
+$$r = |z|;\quad \varphi = \begin{cases}\arccos \frac xr & x \ge 0\\ -\arccos xr & y < 0\end{cases}$$
+$$z = r(\cos \varphi + i \sin \varphi) = r\ e^{i\varphi}$$
+
+
+\section{II Folgen \& Reihen}
+\subsection{Folgen, Grenzwert}
+$$\text{Folge }(a_n) = \text{Abbildung: } \mathbb N_0 \to \mathbb R$$
+\textbf{Beschränktheit} $$|a_n| \le K \quad \forall n \in \mathbb N$$
+\textbf{Konvergenz} gegen $a$ $$\forall \varepsilon > 0: \exists N_\varepsilon \in \mathbb N : |a_n-a| < \varepsilon \quad \forall n > N_\varepsilon $$
+$$\text{Man schreibt } \lim_{n\to\infty} a_n = a$$
+\textbf{Konvergenz gegen Unendlich} $$\forall K\ \exists N_K : a_n > K\quad \forall n > N_K$$
+\textbf{Eigenschaften} $$a_n \text{ konvergiert} \Leftrightarrow \text{Grenzwert ist eindeutig}$$ $$a_n \text{ konvergiert} \Rightarrow a_n \text{ ist beschränkt}$$
+
+\subsection{Grenzwertbestimmung}
+\textbf{Rechenregeln} ($a_n \to a, \quad b_n \to b$)
+\begin{align*}
+  &\lim_{n \to \infty} (a_n + b_n) = a+b\\
+  &\lim_{n \to \infty} (a_n \cdot b_n) = a\cdot b &\lim_{n \to \infty} \sqrt{a_n} = \sqrt{a}\\
+  &\lim_{n \to \infty} \frac{a_n}{b_n} = \frac ab &\lim_{n \to \infty} |a_n| = |a|\\
+  &\lim_{n \to \infty} (c \cdot a_n) = c \cdot \lim_{n\to\infty} a_n
+\end{align*}
+\textbf{Sandwichtheorem} $\lim a_n = \lim b_n = b$
+$$a_n \le c_n \le b_n \quad \forall n \quad \Rightarrow \lim c_n = b$$
+
+\subsection{Geometrische Folge}
+$$a_n = q^n : \lim_{n\to\infty} a_n = \begin{cases} 0 & |q| < 1\\ 1 &q = 1\\\text{div.} & q = -1\\\infty & q>1  \end{cases}$$
+
+\subsection{Monotonie}
+$a_n$ ist \textbf{monoton steigend} (fallend), wenn $$a_n \le a_{n+1} \quad (a_n \ge a_{n+1}) $$für \underline{positive} Folgenglieder: $$\frac {a_{n+1}}{a_n}  \begin{cases} \ge 1 \Rightarrow \text{mon. steig} \\ \le 1 \Rightarrow \text{mon. fall.} \end{cases}$$
+\textbf{Zusammenhänge} $$a_n \text{ beschr. \& mon. steig./fall.} \Rightarrow a_n \text{ konv.}$$
+
+\subsection{Exponentialfunktion}
+\textbf{Euler'sche Zahl}
+$$\lim_{n\to\infty} \left( 1 + \frac xn \right)^n = e^x = \exp (x)$$
+
+\subsection{Cauchy Konvergenzkriterium}
+$$a_n \text{ konv.} \Leftrightarrow |a_m - a_n| < \varepsilon \quad m,n > N_\varepsilon$$
+
+\subsection{Teilfolgen} 
+Teilfolge $a_{n_k}$  $\ra$ $n_k$ ist \underline{monoton steigende} Folge $\subset \mathbb N$.\\
+\textbf{Häufungspunkt} $b$ $$\lim_{n\to\infty} a_{n_k} = b \in \mathbb R$$
+\textbf{Konvergenz} $$\lim_{n\to\infty} a_n = a \Leftrightarrow \text{Alle Teilfolgen konv. gegen } a$$
+\textbf{Bolzano-Weierstraß}: Jede beschränkte Folge hat \underline{mindestens} eine konvergente Teilfolge.
+
+\subsection{Reihen}
+Ist die Folge d. Partialsummen $s_n := \sum_{k=1}^n a_k$ \underline{konvergent}, so ist $\sum_{n=1}^\infty a_n = \lim_{n \to \infty} s_n = s$ eine \textbf{konvergente Reihe}.\\
+\textbf{Rechenregeln} $\sum a_n = s_a;\  \sum b_n = s_b$ $$\Rightarrow \sum (a_n + b_n) = s_a + s_b$$ $$\Rightarrow \sum c \cdot a_n = c \cdot s_a$$
+$$\sum_{n=1} a_n \text{ konv.} \Rightarrow \lim_{n\to\infty} a_n = 0$$
+\textbf{Geometrische Reihe} $$\sum_{n=0}^\infty q^n \begin{cases} \frac 1{1-q} & |q| < 1\\\text{div.} & |q| \ge 1 \end{cases}$$
+\textbf{Harmonische Reihe} $$\sum_{n=1}^\infty \frac 1n \text{ div.} \quad \left( \sum_{n=1}^\infty \frac 1{n^\alpha} \begin{cases} \text{konv.} & \alpha > 1\\\text{div.} & \alpha \le 1 \end{cases} \right)$$
+\textbf{Absolute Konvergenz}\\ $\sum a_n$ ist \underline{absolut konvergent}, wenn $\sum |a_n|$ konvergent.$$\text{abs. konvergent} \Rightarrow \text{konvergent}$$
+$$\text{Folge d. Partials. beschr.} \Rightarrow \text{abs. konv.}$$
+
+\textbf{Leibnitzkriterium} (Alternierende Reihen) 
+\begin{align*}(a_n) &\text{ monoton fallende Nullfolge}\\ &\Rightarrow \sum_{n=1}^\infty (-1)^n a_n \text{konvergiert}\end{align*}
+\textbf{Alternierende Harmonische Reihe}
+$$\sum_{n=1}^\infty \frac{(-1)^{n+1}}n = \ln 2$$
+
+\textbf{Vergleichskriterium} $|a_n| \le b_n \quad \forall n \ge N$: 
+\begin{align*}1.& \sum b_n \text{ konv.} \Rightarrow \sum a_n \text{ abs. konv.}\\
+2.& \sum |a_n| \text{ div.} \Rightarrow \sum b_n \text{ div.}\end{align*}
+
+\textbf{Quotientenkriterium} $\rho := \lim_{n\to\infty} \left| \frac{a_{n+1}}{a_n}\right|$\
+\begin{align*}
+  1.& \rho < 1 \Rightarrow
+\end{align*}
+
+\section{III Funktionsgrenzwerte \& Stetigkeit}
+\section{IV Komplexe Reihen \& Potenzreihen}
+\section{V Differentialrechnung}
+
+
+\end{multicols*}
+
+\end{document}
