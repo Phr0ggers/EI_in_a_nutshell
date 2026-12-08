@@ -145,6 +145,7 @@ $$a_n \text{ konv.} \Leftrightarrow |a_m - a_n| < \varepsilon \quad m,n > N_\var
 \subsection{Teilfolgen} 
 Teilfolge $a_{n_k}$  $\ra$ $n_k$ ist \underline{monoton steigende} Folge $\subset \mathbb N$.\\
 \textbf{Häufungspunkt} $b$ $$\lim_{n\to\infty} a_{n_k} = b \in \mathbb R$$
+kleinster (größter) \textbf{Häufungspunkt} existiert, falls nach unten (oben) \underline{beschränkt} $$\liminf_{n\to\infty} a_n \quad \left( \limsup_{n\to\infty} a_n \right)$$
 \textbf{Konvergenz} $$\lim_{n\to\infty} a_n = a \Leftrightarrow \text{Alle Teilfolgen konv. gegen } a$$
 \textbf{Bolzano-Weierstraß}: Jede beschränkte Folge hat \underline{mindestens} eine konvergente Teilfolge.
 
@@ -213,9 +214,34 @@ Für $f: [a,b] \mapsto [a,b]$ existiert $\overline x \in [a,b] : f(\overline x) 
 Es gilt $$\lim_{n\to\infty} z_n = z = \begin{cases} \lim Re(z_n) = Re(z)\\ \lim Im(z_n) = Im(z) \end{cases}$$
 \subsection{Reihen in C}
 Analog zu \textbf{Reihen in R}. Achtung kein Vergleich zwischen kompl. Zahlen (Betrag!).
-\subsection{Komplexe Exponentialfunktion}
-\subsection{Potenzreihen}
 
+\subsection{Komplexe Exponentialfunktion}
+$$e^z = \exp(z) = \sum_{n=0}^\infty \frac{z^n}{n!}$$
+\textbf{Rechenregeln}
+\begin{gather*}
+  e^0 = 1 \quad\quad \quad e^{z+w} = e^z \cdot e^w\\
+  e^{\overline z} = \overline{e^z} \quad\quad \quad |e^{ix}|^2 = 1\\
+  e^{i(y+2k\pi)} = e^{iy}
+\end{gather*}
+Aus \underline{Polardarst.} folgt \textbf{Reihendarst.} $\sin,\ \cos$
+$$\cos x = \sum_{k=0}^\infty \frac{(-1)^k x^{2k}}{(2k)!}  = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - ...$$
+$$\sin x = \sum_{k=0}^\infty \frac{(-1)^kx^{2k+1}}{(2k+1)!} = x - \frac {x^3}{3!} + \frac{x^5}{5!} - ... $$
+
+\subsection{Potenzreihen}
+\textbf{Allgemein}:  $\sum_{n=0}^\infty a_n (z-z_0)^n$ (Zentrum $z_0$)
+$$M := \{z \in \mathbb C \mid \text{Reihe konv. für }z\}$$
+\subsubsection{Zentrum Null}
+\textbf{Konvergenzradius} ($\sup\{|z|\mid z \in M\}$)
+\begin{align*}
+  &R = 0 \quad &\text{konv. für z=0}\\
+  &R = \infty\quad  &\text{abs. konvergent }\forall z\\
+  &R \in \mathbb R,\ R > 0 & \text{konv. } |z| < R
+\end{align*}
+\textbf{ACHTUNG} $|z| = R$ uneindeutig.
+$$R = \lim_{n\to\infty} \frac{|a_n|}{|a_{n+1}|} = \lim_{n\to\infty} \frac 1{\sqrt[n]{|a_n|}}$$
+$$R = \frac 1{\limsup_{n\to\infty} (\sqrt[n]{|a_n|})}$$
+\subsubsection{Zentrum nicht Null}
+R analog, aber Radius um \underline{$z_0$}
 
 \section{V Differentialrechnung}
 
