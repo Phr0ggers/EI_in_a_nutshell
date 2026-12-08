@@ -1,9 +1,8 @@
-*
-!.gitignore
-
-!FHB/
-!FHB/FHB_in_a_nutshell.tex
-
-!Analysis/
-!Analysis/Ana1_inanutshell.tex
-!Analysis/Ana1_inanutshell.pdf
+*.pdf
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk

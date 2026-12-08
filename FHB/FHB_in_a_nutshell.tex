@@ -1,0 +1,48 @@
+\documentclass[9pt]{extarticle}   % extarticle allows 8pt/9pt; use article + 10pt if missing
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,landscape,margin=1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage[x11names]{xcolor}
+
+% --- compact layout ---------------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\columnsep}{0.6cm}
+\setlength{\columnseprule}{0.3pt}           % thin line between columns
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\pagestyle{empty}
+
+% compact section headings (no extra packages needed)
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}%
+{4pt plus 1pt}{2pt}{\normalfont\large\bfseries\color{SteelBlue4}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}%
+{3pt plus 1pt}{1pt}{\normalfont\normalsize\bfseries\color{SteelBlue3}}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{2}{0pt}%
+{3pt plus 1pt}{1pt}{\normalfont\normalsize\color{SteelBlue2}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+
+\newcommand{\ra}{\rightarrow}
+\renewcommand{\arraystretch}{1.3}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \color{SteelBlue4}Festkörper, Halbleiter \& Bauelementphysik}\\[2pt]
+\end{center}
+
+\begin{multicols*}{4}
+
+\end{multicols*}
+
+\end{document}
