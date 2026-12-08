@@ -168,13 +168,55 @@ $$\sum_{n=1}^\infty \frac{(-1)^{n+1}}n = \ln 2$$
 
 \textbf{Quotientenkriterium} $\rho := \lim_{n\to\infty} \left| \frac{a_{n+1}}{a_n}\right|$\
 \begin{align*}
-  1.& \rho < 1 \Rightarrow \text{ abs. konvergent.}\\
-  2.& \rho > 1 \Rightarrow \text{ divergent.}\\
-  3.& \rho = 1 \Rightarrow \text{ keine Aussage.}
+  1.& \quad \rho < 1 \Rightarrow \text{ abs. konvergent.}\\
+  2.& \quad \rho > 1 \Rightarrow \text{ divergent.}\\
+  3.& \quad \rho = 1 \Rightarrow \text{ keine Aussage.}
 \end{align*}
 
+\textbf{Wurzelkriterium} $\mu := \lim_{n\to\infty} \sqrt[n]{|a_n|}$
+\begin{align*}
+  1.& \quad \mu < 1 \Rightarrow \text{ abs. konvergent.}\\
+  2.& \quad \mu > 1 \Rightarrow \text{ divergent.}\\
+  3.& \quad \mu = 1 \Rightarrow \text{ keine Aussage.}
+\end{align*}
+
+
 \section{III Funktionsgrenzwerte \& Stetigkeit}
+\textbf{rechter/linker Grenzwert} $$\lim_{x\to a^-} f(x) = c \quad \lim_{x\to a^+} f(x) = d$$
+Wenn $c = d$ folgt $\lim_{x \to a} = c = d$\\
+\textbf{Äquivalent} ($\lim = c$): $\forall \varepsilon > 0$ gibt es $\delta > 0$, sodass $\forall x \neq a ,\ |x-a| < \delta$ gilt $|f(x) - c| < \varepsilon$
+\textbf{Regeln} ($f(x) \overset{x \to a}{\longrightarrow} c$, $g(x) \overset{x \to a}{\longrightarrow} d$)
+\begin{gather*}
+  \lim_{x\to a} f(x) + g(x) = c + d\quad  \lim_{x\to a} \alpha f(x) = \alpha c\\
+  \lim_{x\to a} f(x) \cdot g(x) = c \cdot d\quad  \lim{x \to0} \frac{\sin x}x = 1\\
+  \lim_{x\to a} \frac{f(x)}{g(x)} = \frac c d\quad\quad\quad\quad   \lim{x\to0} \frac{e^x-1}x = 1\\
+\end{gather*}
+\textbf{Gaußklammer} $[x]$ größte Zahl in $\mathbb N$ $\le x$
+
+\subsection{Stetige Funktionen}
+\textbf{stetig}, falls für jeden Punkt
+$$\lim{x \to x_0} f(x) = f(x_0)$$
+\textbf{Zusammenhänge} (stetige $f,g$)
+$$f + g,\ \alpha f \text{ und } fg \text{ stetig (gleicher Kern)}$$
+$$(h\circ f)(x) = h(f(x)) \text{ stetig (Bild=Kern!)}$$
+Für $I = [a,b]$ und $f: I \mapsto \mathbb R$ stetig:
+$$\exists C : |f(x)| < C \quad \forall x \in I$$
+$$\exists x_{min},x_{max} \in I\ (min\ m;\ max\ M)$$
+$$\forall c: m\le c\le M: \exists \xi \in I : f(\xi) = c$$
+$$f(a), f(b) \text{ untersch. VZ} \Rightarrow \text{min 1 NS}$$
+Für $f: [a,b] \mapsto [a,b]$ existiert $\overline x \in [a,b] : f(\overline x) = \overline x$
+
+
 \section{IV Komplexe Reihen \& Potenzreihen}
+\subsection{Folgen in C}
+\textbf{Konvergenz} falls $\lim_{n\to\infty} |z_n - z| = 0$\\
+Es gilt $$\lim_{n\to\infty} z_n = z = \begin{cases} \lim Re(z_n) = Re(z)\\ \lim Im(z_n) = Im(z) \end{cases}$$
+\subsection{Reihen in C}
+Analog zu \textbf{Reihen in R}. Achtung kein Vergleich zwischen kompl. Zahlen (Betrag!).
+\subsection{Komplexe Exponentialfunktion}
+\subsection{Potenzreihen}
+
+
 \section{V Differentialrechnung}
 
 
