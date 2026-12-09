@@ -189,17 +189,18 @@ Wenn $c = d$ folgt $\lim_{x \to a} = c = d$\\
 \textbf{Regeln} ($f(x) \overset{x \to a}{\longrightarrow} c$, $g(x) \overset{x \to a}{\longrightarrow} d$)
 \begin{gather*}
   \lim_{x\to a} f(x) + g(x) = c + d\quad  \lim_{x\to a} \alpha f(x) = \alpha c\\
-  \lim_{x\to a} f(x) \cdot g(x) = c \cdot d\quad  \lim{x \to0} \frac{\sin x}x = 1\\
-  \lim_{x\to a} \frac{f(x)}{g(x)} = \frac c d\quad\quad\quad\quad   \lim{x\to0} \frac{e^x-1}x = 1\\
+  \lim_{x\to a} f(x) \cdot g(x) = c \cdot d\quad  \lim_{x \to0} \frac{\sin x}x = 1\\
+  \lim_{x\to a} \frac{f(x)}{g(x)} = \frac c d\quad\quad\quad\quad   \lim_{x\to0} \frac{e^x-1}x = 1\\
 \end{gather*}
 \textbf{Gaußklammer} $[x]$ größte Zahl in $\mathbb N$ $\le x$
 
 \subsection{Stetige Funktionen}
 \textbf{stetig}, falls für jeden Punkt
-$$\lim{x \to x_0} f(x) = f(x_0)$$
+$$\lim_{x \to x_0} f(x) = f(x_0)$$
 \textbf{Zusammenhänge} (stetige $f,g$)
 $$f + g,\ \alpha f \text{ und } fg \text{ stetig (gleicher Kern)}$$
 $$(h\circ f)(x) = h(f(x)) \text{ stetig (Bild=Kern!)}$$
+$$f(x) = \frac{p(x)}{q(x)} \text{ stetig für Polynome } (q \neq 0)$$
 Für $I = [a,b]$ und $f: I \mapsto \mathbb R$ stetig:
 $$\exists C : |f(x)| < C \quad \forall x \in I$$
 $$\exists x_{min},x_{max} \in I\ (min\ m;\ max\ M)$$
@@ -244,6 +245,25 @@ $$R = \frac 1{\limsup_{n\to\infty} (\sqrt[n]{|a_n|})}$$
 R analog, aber Radius um \underline{$z_0$}
 
 \section{V Differentialrechnung}
+\subsection{Differenzierbarkeit}
+\textbf{diff'bar} in $x_0$ mit \textbf{Ableitung} $f'(x_0)$, wenn $$\lim_{h\to0} \frac{f(x_0 + h) - f(x_0)}{h} = f'(x_0)$$
+$$\text{differenzierbar} \quad \Rightarrow \quad \text{stetig}$$
+\textbf{Tangente} an $x_0$ $$g(x) = mx + b = f(x_0) + f'(x_0)(x-x_0)$$
+\textbf{Regeln} ($f, g$ diff'bar)
+\begin{align*}
+  (f + g)' &= f' + g'\\
+  (f \cdot g)' &= f'g + fg'\\
+  \left(\frac fg\right)' &= \frac{f'g - fg'}{g^2}\\
+  (\alpha \cdot f)' &= \alpha f'
+\end{align*}
+\textbf{wichtige Ableitungen}
+\begin{align*}
+  &(e^x)' = e^x  &(\sin x)' = \cos x\\
+  &(\cos x)' = -\sin x &(\tan x)' = \frac 1{\cos^2 x}\\
+  &(\ln x)' = \frac 1x
+\end{align*}
+
+
 
 
 \end{multicols*}
