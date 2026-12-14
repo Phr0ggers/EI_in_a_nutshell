@@ -61,7 +61,7 @@ Ereignismengen sind \textbf{Teilmengen} von $\Omega$.
   2.\ &A \in \mathbb F \Rightarrow A^C \in \mathbb F\\
   3.\ &A_i \in \mathbb F \Rightarrow A_1 \cup A_2 \cup ... \in \mathbb F\\
   (&A\cap B \text{ von 3. impliziert})\\
-   &\Rightarrow |\mathbb F| = 2^{\text{disj. Teilmengen}}
+   &\Rightarrow |\mathbb F| = 2^{\text{\#disj. Teilmengen}}
 \end{align*}
 
 \subsection{Wahrscheinlichkeitsmaß}
@@ -124,7 +124,7 @@ $$f_Y(y) = \frac 1{|a|} f_X(\frac{y-b}{a)}$$
 $$f_Y(y) = \left. \frac{f_X(x)}{\left| \frac d{dx} g(x) \right|} \right|_{x = g^{-1}(y)}$$
 
 \subsection{Stetig}
-\textbf{Achtung!} $g(x)$ ist \underline{nicht} invertierbar
+\textbf{Achtung!} $g(x)$ ist \underline{nicht} invertierbar, es gilt
 $$f_Y(y) = \sum_{i=1}^n\left. \frac{f_X(x_i)}{|\frac{d}{dx} g(x_i)|} \right|_{x_i: g(x_i) = y}$$
   \textbf{Achtung!} Für $g(x)$ stetig auf $[a;b]$ = $y_1$: $$P(\{Y = y_1\}) = \int_a^b f_X(x) dx$$
 
