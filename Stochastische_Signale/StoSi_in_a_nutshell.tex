@@ -33,6 +33,9 @@
 \setcounter{secnumdepth}{0}
 
 \newcommand{\ra}{\rightarrow}
+\newcommand{\erw}{\mathbb E}
+\newcommand{\var}{\text{Var}}
+\newcommand{\cov}{\text{Cov}}
 \renewcommand{\arraystretch}{1.3}
 
 \begin{document}
@@ -132,9 +135,45 @@ $$f_Y(y) = \sum_{i=1}^n\left. \frac{f_X(x_i)}{|\frac{d}{dx} g(x_i)|} \right|_{x_
 Für zwei stoch. unabhängige ZVs $X, Y$ und $Z = X + Y$ gilt $$f_Z(z) = (f_X * f_Y)(z) = \int_{-\infty}^\infty f_Y(y) f_X(z-y) dy$$
 
 \section{Standardmodelle}
-\color{blue}{TODO}
+\textcolor{blue}{TODO}
 
-\section{Erwartungswert \& (Ko-)Varianz}
+\section{Erwartungswert}
+\textbf{Stetige} ZV:
+$$\mu_X = \mathbb E[X] = \sum_{x \in \Omega_X} x \cdot p_X(x)$$
+\textbf{Diskrete} ZV:
+$$\mu_X = \mathbb E[X] = \int_{-\infty}^\infty x \cdot p_X(x)$$
+\textbf{Eigenschaften}
+\begin{flalign*}
+  1.\ &\erw[\alpha]=\alpha &&\\
+  2.\ &\erw[\alpha X + \beta] = \alpha \erw[X] + \beta &&\\
+  3.\ &\erw[X+Y] = \erw[X] + \erw[Y] &&\\
+  4.\ &X\ge Y \text{ für } f_{X,Y}(x,y) \Rightarrow \erw[X] \ge \erw[Y] &&\\
+  5.\ &\erw[g(X)] = \erw[Y] \text{ mit } Y = g(X) &&\\
+  6.\ &\erw[X - \erw[X]] = \erw[X] + \erw[-\mu_X] = 0 &&\\
+  7.\ &\erw[XY] = \erw[X]\erw[Y] && \\ &\text{ für } X,Y \textbf{ stoch unabh.} &&
+\end{flalign*}
+
+\section{Varianz}
+\begin{align*}
+  \var[X] &= \sigma_X^2 = \erw[(X-\erw[X])^2]\\
+          &= \erw[X^2] - (\erw[X])^2 = \erw[X^2] - \mu_X^2
+\end{align*}
+\textbf{Eigenschaften}
+\begin{flalign*}
+  1.\ &\var[X] \ge 0 \quad \quad\quad \quad 2.\ \var[\alpha] = 0 && \\
+  3.\ &\var[\alpha X + \beta] = \alpha^2\  \var[X] && \\
+  4.\ &\var[X + Y] = \var[X] + \var[Y] && \\
+      &\text{ für } X,Y \textbf{ stoch. unabh.} &&
+\end{flalign*}
+
+\section{Kovarianz}
+\begin{align*}
+  \cov[X,Y] &= \erw[(X-\erw[X])(Y-\erw[Y])]\\
+            &= \erw[XY] - \erw[X] \cdot \erw[Y]
+\end{align*}
+Es gilt $\cov[X,X] = \var X$
+\subsection{Korrelation}
+
 
 
 \end{multicols*}
