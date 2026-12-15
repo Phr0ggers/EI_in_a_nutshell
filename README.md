@@ -10,6 +10,6 @@ All summaries are provided as TeX files only, since including compiled output is
 
 ### 3. Semester
 - Stochastische Signale (unfinished)
-- Festkörper, Halbleiter & Bauelementphysik (unfinished)
+- Festkörper, Halbleiter & Bauelementphysik (planned)
 - Elektromagnetische Feldtheorie (planned)
 
