@@ -4,8 +4,12 @@ This repo contains my summaries for various modules part of the B.Sc. EI program
 ## Contents
 All summaries are provided as TeX files only, since including compiled output is ambigous. Feel free to compile yourself.
 
-## Final
+### 1. Semester
+- Analysis I (unfinished)
+- Schaltungstheorie (planned)
 
-## WIP
-- Analysis 1
-- Festkörper, Halbleiter & Bauelementphysik
+### 3. Semester
+- Stochastische Signale (unfinished)
+- Festkörper, Halbleiter & Bauelementphysik (unfinished)
+- Elektromagnetische Feldtheorie (planned)
+
