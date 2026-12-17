@@ -134,8 +134,6 @@ $$f_Y(y) = \sum_{i=1}^n\left. \frac{f_X(x_i)}{|\frac{d}{dx} g(x_i)|} \right|_{x_
 \subsection{Summe stoch. unabh. ZV}
 Für zwei stoch. unabhängige ZVs $X, Y$ und $Z = X + Y$ gilt $$f_Z(z) = (f_X * f_Y)(z) = \int_{-\infty}^\infty f_Y(y) f_X(z-y) dy$$
 
-\section{Standardmodelle}
-\textcolor{blue}{TODO}
 
 \section{Erwartungswert}
 \textbf{Stetige} ZV:
@@ -150,7 +148,8 @@ $$\mu_X = \mathbb E[X] = \int_{-\infty}^\infty x \cdot p_X(x)$$
   4.\ &X\ge Y \text{ für } f_{X,Y}(x,y) \Rightarrow \erw[X] \ge \erw[Y] &&\\
   5.\ &\erw[g(X)] = \erw[Y] \text{ mit } Y = g(X) &&\\
   6.\ &\erw[X - \erw[X]] = \erw[X] + \erw[-\mu_X] = 0 &&\\
-  7.\ &\erw[XY] = \erw[X]\erw[Y] && \\ &\text{ für } X,Y \textbf{ stoch unabh.} &&
+  7.\ &\erw[XY] \overset{\text{stoch. unabh.}}= \erw[X]\erw[Y] && \\
+  8.\ &\erw[XY] = 0 \Rightarrow \text{ orthogonal} &&
 \end{flalign*}
 
 \section{Varianz}
@@ -162,8 +161,8 @@ $$\mu_X = \mathbb E[X] = \int_{-\infty}^\infty x \cdot p_X(x)$$
 \begin{flalign*}
   1.\ &\var[X] \ge 0 \quad \quad\quad \quad 2.\ \var[\alpha] = 0 && \\
   3.\ &\var[\alpha X + \beta] = \alpha^2\  \var[X] && \\
-  4.\ &\var[X + Y] = \var[X] + \var[Y] && \\
-      &\text{ für } X,Y \textbf{ stoch. unabh.} &&
+  4.\ &\var[X + Y] =  &&\\ &= \var[X] + \var[Y] + 2\cov[X,Y] && \\
+      & \overset{\text{unkorr.}}= \var[X] + \var[Y] &&
 \end{flalign*}
 
 \section{Kovarianz}
@@ -171,10 +170,84 @@ $$\mu_X = \mathbb E[X] = \int_{-\infty}^\infty x \cdot p_X(x)$$
   \cov[X,Y] &= \erw[(X-\erw[X])(Y-\erw[Y])]\\
             &= \erw[XY] - \erw[X] \cdot \erw[Y]
 \end{align*}
-Es gilt $\cov[X,X] = \var X$
+\textbf{Eigenschaften}
+\begin{flalign*}
+  1.\ &\cov[\alpha X + \beta, \gamma Y + \delta] = \alpha\gamma \cov[X,Y] &&\\
+  2.\ &\cov[X + U, Y + V] = \cov[X,Y]&&\\ &\quad + \cov[X,V] + \cov[U,Y] + \cov[U,V] &&\\
+  3.\ &\cov[X,X] = \var[X] &&\\
+  4.\ &\cov[X,Y] = 0 \Rightarrow \text{unkorreliert}&&
+\end{flalign*}
 \subsection{Korrelation}
+$$\text{stoch. unabh.} \Rightarrow \text{unkorrel.}$$
+\textbf{Korrelationskoeffizient} $$p_{x,y} = \frac{\cov[X,Y]}{\sqrt{\var[X]\var[Y]}}$$
+Grad des \textbf{linearen Zusammenhangs}$$p_{X,Y} = \begin{cases} \pm 1 & Y = \alpha X + \beta \\ 0 & \text{unkorr.} \end{cases}$$
+
+\section{W'keitserzeugende Funktion}
+Für \textbf{diskrete ZV} ($|z| \le 1$) $$G_X(z) = \erw[z^X] = \sum_{k=0}^\infty z^k p_X(k)$$
+\begin{flalign*}
+  &P(\{X = n\}) = \frac 1{n!} \left[ \frac{d^n}{dz^n} G_X(z) \right]_{z=0} &&\\
+  &\erw[X] = \left[ \frac d{dz} G_X(z) \right]_{z=1} &&\\
+  &\var[X] = \left[ \frac d{dz^2} G_X(z)\right]_{z=1} -\erw[X^2] +\erw[X]&&
+\end{flalign*}
+
+\section{Charakteristische Funktion}
+Für \textbf{stetige ZV}
+$$\varphi_X(\omega) = \erw[e^{j\omega X}] = \int_\mathbb R e^{j\omega x} f_X(x)\ dx$$
+\begin{flalign*}
+  & \erw[X^n] = \frac 1{j^n}\left[ \frac{d^n}{d\omega^n} \varphi_X(\omega) \right]_{\omega = 0}&&\\
+  &f_N(n) \sim \mathcal N(\mu,\sigma^2) \Rightarrow \varphi_N(\omega) = e^{j\omega\mu - \frac{\omega^2 \sigma^2}{2}}  &&
+\end{flalign*}
+
+\section{Zentraler Grenzwertsatz}
+Summe von \textbf{iid ZV} mit $\erw[Z] = 0$ und $\var[Z] = 1$ konvergiert gegen die Normalverteilung.
+$$Z_n = \sum_{i=1}^n \frac{(x_i - \mu)}{\sqrt{n\sigma^2}} \overset{n \to \infty}\longrightarrow \mathcal N(0,1)$$
 
 
+\section{Standardmodelle - Diskret}
+\subsection{Bernoulli-Verteilung}
+$p \in [0;1]$:
+$$p_X(k)  = \begin{cases} p & k=1 \\ 1-p & k=0 \\ 0 & \text{sonst} \end{cases}$$
+$$\erw[X] = p \quad \quad \var[X] = p(1-p)$$
+$$G_X(z) = pz + 1 - p$$
+
+\subsection{Binomialverteilung}
+$n$ Bernoulli Exp., $n \in \mathbb N,\ p \in [0;1], k \le n$:
+$$p_X(k) = \binom nk p^k (1-p)^{n-k}$$
+$$\erw[X] = np \quad \quad \var[X] = np(1-p)$$
+$$G_X(z) = (pz+1-p)^n$$
+
+\subsection{Poissonverteilung}
+Binomial mit $\lambda = np$, $n$ groß $p$ klein:
+$$p_X(\lambda) = \frac{\lambda^k}{k!} e^{-\lambda},\quad k \in \mathbb N_0$$
+$$\erw[X] = \lambda \quad \quad  \var[X] = \lambda$$
+$$G_X(z) = e^{\lambda(z-1)}$$
+
+\subsection{Geometrische Verteilung}
+Erfolg im k-ten Versuch (Bernoulli):
+$$p_X(k) = (1-p)^{k-1} p, \quad k \in \mathbb N$$
+$$\erw[X] = \frac 1p \quad \quad \var[X] = \frac{1-p}{p^2}$$
+$$G_X(z) = \frac{pz}{1-z+pz}$$
+Gedächtnislos!
+
+
+\section{Standardmodelle - Stetig}
+\subsection{Gleichverteilung}
+zwischen $a,b: -\infty < a < b < \infty$:
+$$f_X(x) = \begin{cases} \frac 1{b-a} & a \le x \le b  \\ 0 & \text{sonst}\end{cases}$$
+$$\erw[X] = \frac{a+b}2 \quad \quad \var[X] = \frac{(b-a)^2}{12}$$
+$$\varphi_X(\omega) = \frac{e^{j\omega b} - e^{j\omega b}}{j\omega (b-a)}$$
+
+\subsection{Exponentialverteilung}
+Wartezeit bist Eintreffen, Prorport.-Konst. $\lambda > 0$:
+$$f_X(x) = \lambda e^{-\lambda x}, \quad x \ge 0$$
+$$\erw[X] = \frac 1\lambda \quad \quad \var[X] = \frac 1{\lambda^2}$$
+$$\varphi_X(\omega) = \frac \lambda{\lambda- j\omega}$$
+
+\subsection{Normalverteilung}
+$\mu \in \mathbb R,\ \sigma > 0$:
+$$f_X(x) =  \frac 1{\sqrt{2\pi \sigma^2}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$
+$$\erw[X] = \mu \quad \quad \var[X] = \sigma^2$$
+$$\varphi_X(\omega) = \exp[j\omega \mu - \frac{\omega^2\sigma^2}2]$$
 
 \end{multicols*}
 
